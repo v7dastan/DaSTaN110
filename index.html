@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DaSTaN | Tactical Interface</title>
+    <style>
+        :root { --blue: #00d2ff; --green: #00ff41; --bg: #000505; }
+        body, html { margin: 0; padding: 0; background: var(--bg); color: var(--blue); font-family: 'Courier New', monospace; overflow: hidden; height: 100%; }
+        canvas { position: absolute; top: 0; left: 0; z-index: 1; opacity: 0.2; }
+        .ui-layer { position: relative; z-index: 10; display: flex; justify-content: center; align-items: center; height: 100vh; flex-direction: column; }
+        .hud-box { background: rgba(0, 20, 30, 0.8); border: 1px solid var(--blue); padding: 30px; border-radius: 5px; text-align: center; backdrop-filter: blur(10px); box-shadow: 0 0 30px rgba(0, 210, 255, 0.2); width: 350px; border-top: 5px solid var(--green); }
+        .profile-hex { width: 100px; height: 100px; background: #000; border: 2px solid var(--green); margin: 0 auto 15px; display: flex; align-items: center; justify-content: center; font-size: 40px; clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%); animation: glow 2s infinite; }
+        h1 { font-size: 2rem; letter-spacing: 5px; margin: 10px 0; text-shadow: 0 0 10px var(--blue); }
+        .links { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+        .link { text-decoration: none; color: var(--blue); border: 1px solid var(--blue); padding: 12px; transition: 0.3s; text-transform: uppercase; font-size: 13px; }
+        .link:hover { background: var(--blue); color: #000; box-shadow: 0 0 20px var(--blue); }
+        .radar { position: absolute; bottom: 10px; right: 10px; width: 60px; height: 60px; border: 1px solid var(--green); border-radius: 50%; }
+        .radar::after { content: ''; position: absolute; width: 100%; height: 100%; background: conic-gradient(transparent, var(--green)); border-radius: 50%; animation: rot 3s linear infinite; }
+        @keyframes rot { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        @keyframes glow { 0%, 100% { box-shadow: 0 0 5px var(--green); } 50% { box-shadow: 0 0 20px var(--green); } }
+        .vehicle { position: absolute; stroke: var(--blue); fill: none; opacity: 0.4; }
+    </style>
+</head>
+<body>
+    <canvas id="m"></canvas>
+    
+    <svg class="vehicle" style="width:100px; top:10%; animation: fly 20s infinite linear;" viewBox="0 0 100 50">
+        <path d="M10 25 h80 M50 5 v40" stroke="var(--green)"/>
+        <circle cx="50" cy="25" r="10"/>
+    </svg>
+
+    <div class="ui-layer">
+        <div class="hud-box">
+            <div class="profile-hex">☣️</div>
+            <h1>DaSTaN</h1>
+            <div style="color:var(--green); font-size: 12px; margin-bottom: 20px;">[ SYSTEM: ONLINE // DASTAN ⁷ ]</div>
+            
+            <div class="links">
+                <a href="https://www.snapchat.com/add/dasta.n" class="link">Connect Snapchat</a>
+                <a href="https://www.instagram.com/vehel.x" class="link">Access Instagram</a>
+                <a href="https://www.tiktok.com/@dastan.v77" class="link">Stream TikTok</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="radar"></div>
+
+    <script>
+        const c = document.getElementById('m'), x = c.getContext('2d');
+        c.width = window.innerWidth; c.height = window.innerHeight;
+        const s = "01", f = 16, col = c.width/f, d = Array(Math.floor(col)).fill(1);
+        function dr() {
+            x.fillStyle = "rgba(0,0,0,0.05)"; x.fillRect(0,0,c.width,c.height);
+            x.fillStyle = "#0f4"; x.font = f+"px monospace";
+            d.forEach((y, i) => {
+                x.fillText(s[Math.floor(Math.random()*s.length)], i*f, y*f);
+                if(y*f > c.height && Math.random() > 0.975) d[i] = 0; d[i]++;
+            });
+        }
+        setInterval(dr, 50);
+    </script>
+    <style> @keyframes fly { from { left: -100px; } to { left: 100vw; } } </style>
+</body>
+</html>
